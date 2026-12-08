@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="bmd_account_migrate_view_form" model="ir.ui.view">
+        <field name="name">bmd.account.migrate.form</field>
+        <field name="model">bmd.account.migrate</field>
+        <field name="arch" type="xml">
+            <form string="Migrate to personal accounts">
+                <header>
+                    <button name="action_analyse" type="object" string="Analyse (dry run)" class="btn-primary"
+                            invisible="state == 'analysed'"/>
+                    <button name="action_analyse" type="object" string="Analyse again"
+                            invisible="state != 'analysed'"/>
+                    <button name="action_run" type="object" string="Run next batch" class="btn-primary"
+                            invisible="state != 'analysed'"
+                            confirm="This changes accounts in the books. Stage B moves posted items. Continue?"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-info" role="alert" invisible="not result_note">
+                        <field name="result_note" nolabel="1"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="stage" widget="radio"/>
+                            <field name="confirm_stage_b" invisible="stage != 'b'"/>
+                            <field name="batch_size"/>
+                            <field name="partner_ids" widget="many2many_tags" readonly="state == 'analysed'"/>
+                        </group>
+                        <group>
+                            <field name="count_ready_a"/>
+                            <field name="count_ready_b"/>
+                            <field name="count_blocked"/>
+                            <field name="count_done"/>
+                            <field name="count_failed"/>
+                            <field name="state" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="line_ids" readonly="1">
+                        <list decoration-danger="state in ('blocked', 'failed')" decoration-success="state == 'done'">
+                            <field name="partner_id"/>
+                            <field name="account_type"/>
+                            <field name="collective_account_ids" widget="many2many_tags"/>
+                            <field name="target_account_id"/>
+                            <field name="move_line_count"/>
+                            <field name="move_count"/>
+                            <field name="balance" sum="Total"/>
+                            <field name="residual" sum="Total"/>
+                            <field name="reconciled_count"/>
+                            <field name="state"/>
+                            <field name="reason"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="bmd_account_migrate_action" model="ir.actions.act_window">
+        <field name="name">Migrate to personal accounts</field>
+        <field name="group_ids" eval="[(4, ref('account.group_account_manager'))]"/>
+        <field name="res_model">bmd.account.migrate</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+
+    <menuitem id="menu_bmd_account_migrate" name="BMD migrate to personal accounts"
+              parent="account.menu_finance_configuration" action="bmd_account_migrate_action"
+              groups="account.group_account_manager" sequence="91"/>
+</odoo>

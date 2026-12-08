@@ -1,0 +1,14 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_bmd_account_check,bmd.account.check,model_bmd_account_check,account.group_account_manager,1,1,1,1
+access_bmd_account_check_line,bmd.account.check.line,model_bmd_account_check_line,account.group_account_manager,1,1,1,1
+access_bmd_mapping_check,bmd.mapping.check,model_bmd_mapping_check,account.group_account_manager,1,1,1,1
+access_bmd_mapping_check_tax,bmd.mapping.check.tax,model_bmd_mapping_check_tax,account.group_account_manager,1,1,1,1
+access_bmd_mapping_check_journal,bmd.mapping.check.journal,model_bmd_mapping_check_journal,account.group_account_manager,1,1,1,1
+access_bmd_partner_export,bmd.partner.export,model_bmd_partner_export,account.group_account_manager,1,1,1,1
+access_bmd_partner_export_line,bmd.partner.export.line,model_bmd_partner_export_line,account.group_account_manager,1,1,1,1
+access_bmd_partner_export_finding,bmd.partner.export.finding,model_bmd_partner_export_finding,account.group_account_manager,1,1,1,1
+access_bmd_partner_export_state,bmd.partner.export.state,model_bmd_partner_export_state,account.group_account_manager,1,1,1,1
+access_bmd_export,bmd.export,model_bmd_export,account.group_account_manager,1,1,1,1
+access_bmd_export_finding,bmd.export.finding,model_bmd_export_finding,account.group_account_manager,1,1,1,1
+access_bmd_account_migrate,bmd.account.migrate,model_bmd_account_migrate,account.group_account_manager,1,1,1,1
+access_bmd_account_migrate_line,bmd.account.migrate.line,model_bmd_account_migrate_line,account.group_account_manager,1,1,1,1

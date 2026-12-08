@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="bmd_export_rule" model="ir.rule">
+        <field name="name">BMD booking export: company</field>
+        <field name="model_id" ref="model_bmd_export"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="bmd_export_finding_rule" model="ir.rule">
+        <field name="name">BMD booking export finding: company</field>
+        <field name="model_id" ref="model_bmd_export_finding"/>
+        <field name="domain_force">[('export_id.company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="bmd_export_view_list" model="ir.ui.view">
+        <field name="name">bmd.export.list</field>
+        <field name="model">bmd.export</field>
+        <field name="arch" type="xml">
+            <list string="BMD booking exports" decoration-success="state == 'exported'" decoration-muted="state == 'draft'">
+                <field name="name"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="move_count"/>
+                <field name="row_count"/>
+                <field name="error_count"/>
+                <field name="warning_count"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="bmd_export_view_form" model="ir.ui.view">
+        <field name="name">bmd.export.form</field>
+        <field name="model">bmd.export</field>
+        <field name="arch" type="xml">
+            <form string="BMD booking export">
+                <header>
+                    <button name="action_check" type="object" string="Check" class="btn-primary"
+                            invisible="state == 'exported'"/>
+                    <button name="action_export" type="object" string="Export" class="btn-primary"
+                            invisible="state != 'checked'"
+                            confirm="The entries will be marked as exported and cannot be exported again."/>
+                    <button name="action_download" type="object" string="Download file"
+                            invisible="state != 'exported'"/>
+                    <button name="action_revert" type="object" string="Revert"
+                            invisible="state != 'exported'" groups="account.group_account_manager"
+                            confirm="The entries are released and the file is deleted. Continue?"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,checked,exported"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-warning" role="alert" invisible="not hint">
+                        <field name="hint" nolabel="1"/>
+                    </div>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_moves" type="object" class="oe_stat_button" icon="fa-book"
+                                invisible="state != 'exported'">
+                            <field name="move_count" widget="statinfo" string="Entries"/>
+                        </button>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company"
+                                   readonly="state != 'draft'"/>
+                            <field name="date_from" readonly="state != 'draft'"/>
+                            <field name="date_to" readonly="state != 'draft'"/>
+                            <field name="journal_ids" widget="many2many_tags" readonly="state != 'draft'"/>
+                        </group>
+                        <group string="Result">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="move_count" invisible="state == 'exported'"/>
+                            <field name="row_count"/>
+                            <field name="duplicate_count"/>
+                            <field name="zero_line_count"/>
+                            <field name="error_count"/>
+                            <field name="warning_count"/>
+                        </group>
+                    </group>
+                    <group string="Control totals">
+                        <group>
+                            <field name="odoo_debit"/>
+                            <field name="odoo_credit"/>
+                        </group>
+                        <group>
+                            <field name="file_debit"/>
+                            <field name="file_credit"/>
+                            <field name="attachment_id" invisible="not attachment_id"/>
+                            <field name="exported_on" invisible="not exported_on"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Findings" name="findings">
+                            <field name="finding_ids">
+                                <list decoration-danger="severity == 'error'" decoration-warning="severity == 'warning'">
+                                    <field name="severity"/>
+                                    <field name="move_id" width="200px"/>
+                                    <field name="message"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Revert log" name="revert_log" invisible="not revert_log">
+                            <field name="revert_log"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="bmd_export_action" model="ir.actions.act_window">
+        <field name="name">BMD booking export</field>
+        <field name="group_ids" eval="[(4, ref('account.group_account_manager'))]"/>
+        <field name="res_model">bmd.export</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create the first BMD booking export</p>
+            <p>Pick a period, check it and export the posted entries as a file for BMD. Every entry can be
+                exported once; a checked export lists everything that would stop or disturb the import.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_bmd_export" name="BMD booking export" parent="account.menu_finance_reports"
+              action="bmd_export_action" groups="account.group_account_manager" sequence="95"/>
+</odoo>

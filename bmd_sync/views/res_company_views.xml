@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_company_form_bmd" model="ir.ui.view">
+        <field name="name">res.company.form.bmd.sync</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="BMD" name="bmd_sync" groups="account.group_account_manager">
+                    <group>
+                        <group string="Personal accounts" name="bmd_accounts">
+                            <field name="bmd_auto_accounts"/>
+                            <div colspan="2" class="alert alert-info" role="alert" invisible="not bmd_auto_accounts">
+                                Customers and suppliers get their own account when they are created, when they become a
+                                customer or supplier, and when an entry is posted. Partners that existed before need the
+                                buttons below once.
+                            </div>
+                            <div colspan="2" invisible="not bmd_auto_accounts or not id">
+                                <button name="action_bmd_provision_accounts" type="object" class="btn-secondary"
+                                        string="Create missing personal accounts"
+                                        confirm="Creates an own account for every customer and supplier that has none and no postings on a collective account. Continue?"/>
+                                <button name="action_bmd_open_migration" type="object" class="btn-secondary ms-2"
+                                        string="Migrate old postings..."/>
+                            </div>
+                            <field name="bmd_debitor_from" options="{'enable_formatting': false}"/>
+                            <field name="bmd_debitor_to" options="{'enable_formatting': false}"/>
+                            <field name="bmd_kreditor_from" options="{'enable_formatting': false}"/>
+                            <field name="bmd_kreditor_to" options="{'enable_formatting': false}"/>
+                        </group>
+                        <group string="Booking file" name="bmd_booking">
+                            <field name="bmd_tax_mode"/>
+                            <field name="bmd_amount_mode"/>
+                            <field name="bmd_belegnr_mode"/>
+                            <field name="bmd_booking_delimiter"/>
+                            <field name="bmd_booking_encoding"/>
+                            <field name="bmd_booking_date_format"/>
+                            <field name="bmd_booking_decimal_sep"/>
+                        </group>
+                    </group>
+                    <group string="Booking file columns" name="bmd_booking_columns">
+                        <field name="bmd_booking_columns" nolabel="1" colspan="2"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

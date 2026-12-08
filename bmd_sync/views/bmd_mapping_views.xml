@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_tax_form_bmd" model="ir.ui.view">
+        <field name="name">account.tax.form.bmd</field>
+        <field name="model">account.tax</field>
+        <field name="inherit_id" ref="account.view_tax_form"/>
+        <field name="arch" type="xml">
+            <field name="tax_scope" position="after">
+                <field name="bmd_steuercode" invisible="amount_type == 'group'" groups="account.group_account_manager"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_tax_tree_bmd" model="ir.ui.view">
+        <field name="name">account.tax.list.bmd</field>
+        <field name="model">account.tax</field>
+        <field name="inherit_id" ref="account.view_tax_tree"/>
+        <field name="arch" type="xml">
+            <field name="tax_scope" position="after">
+                <field name="bmd_steuercode" optional="hide" groups="account.group_account_manager"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_account_journal_form_bmd" model="ir.ui.view">
+        <field name="name">account.journal.form.bmd</field>
+        <field name="model">account.journal</field>
+        <field name="inherit_id" ref="account.view_account_journal_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='advanced_settings']/group" position="inside">
+                <group string="BMD" name="group_bmd" groups="account.group_account_manager">
+                    <field name="bmd_symbol"/>
+                    <field name="bmd_mappe"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_journal_tree_bmd" model="ir.ui.view">
+        <field name="name">account.journal.list.bmd</field>
+        <field name="model">account.journal</field>
+        <field name="inherit_id" ref="account.view_account_journal_tree"/>
+        <field name="arch" type="xml">
+            <field name="code" position="after">
+                <field name="bmd_symbol" optional="hide"/>
+                <field name="bmd_mappe" optional="hide"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="bmd_mapping_check_view_form" model="ir.ui.view">
+        <field name="name">bmd.mapping.check.form</field>
+        <field name="model">bmd.mapping.check</field>
+        <field name="arch" type="xml">
+            <form string="BMD mapping check">
+                <header>
+                    <button name="action_check" type="object" string="Check" class="btn-primary"/>
+                    <button name="action_apply" type="object" string="Apply"
+                            confirm="Write the codes and symbols of the lists to the taxes and journals?"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="unmapped_count"/>
+                        </group>
+                        <group>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-warning" role="alert" invisible="not warnings">
+                        <field name="warnings" nolabel="1"/>
+                    </div>
+                    <separator string="Taxes used in the period"/>
+                    <field name="tax_line_ids">
+                        <list editable="bottom" create="0" delete="0" decoration-danger="missing" decoration-warning="conflict">
+                            <field name="tax_id" readonly="1"/>
+                            <field name="type_tax_use" readonly="1"/>
+                            <field name="amount" readonly="1"/>
+                            <field name="move_count" readonly="1"/>
+                            <field name="line_count" readonly="1"/>
+                            <field name="bmd_steuercode"/>
+                            <field name="conflict" readonly="1"/>
+                            <field name="missing" column_invisible="1"/>
+                        </list>
+                    </field>
+                    <separator string="Journals with entries in the period"/>
+                    <field name="journal_line_ids">
+                        <list editable="bottom" create="0" delete="0" decoration-danger="missing">
+                            <field name="journal_id" readonly="1"/>
+                            <field name="type" readonly="1"/>
+                            <field name="move_count" readonly="1"/>
+                            <field name="line_count" readonly="1"/>
+                            <field name="bmd_symbol"/>
+                            <field name="bmd_mappe"/>
+                            <field name="missing" column_invisible="1"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="bmd_mapping_check_action" model="ir.actions.act_window">
+        <field name="name">BMD mapping check</field>
+        <field name="group_ids" eval="[(4, ref('account.group_account_manager'))]"/>
+        <field name="res_model">bmd.mapping.check</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+
+    <menuitem id="menu_bmd_mapping_check" name="BMD tax and journal mapping"
+              parent="account.menu_finance_configuration" action="bmd_mapping_check_action"
+              groups="account.group_account_manager" sequence="91"/>
+</odoo>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="bmd_account_check_view_form" model="ir.ui.view">
+        <field name="name">bmd.account.check.form</field>
+        <field name="model">bmd.account.check</field>
+        <field name="arch" type="xml">
+            <form string="Personal account check">
+                <header>
+                    <button name="action_check" type="object" string="Check" class="btn-primary"/>
+                    <button name="action_detect_collective" type="object" string="Detect collective accounts"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-info" role="alert" invisible="not result_note">
+                        <field name="result_note" nolabel="1"/>
+                    </div>
+                    <group>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="threshold"/>
+                    </group>
+                    <field name="line_ids" readonly="1">
+                        <list>
+                            <field name="partner_id"/>
+                            <field name="account_type"/>
+                            <field name="account_id"/>
+                            <field name="move_line_count"/>
+                            <field name="balance" sum="Total"/>
+                            <field name="residual" sum="Total"/>
+                            <field name="personal_account_id"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="bmd_account_check_action" model="ir.actions.act_window">
+        <field name="name">Personal account check</field>
+        <field name="group_ids" eval="[(4, ref('account.group_account_manager'))]"/>
+        <field name="res_model">bmd.account.check</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+
+    <menuitem id="menu_bmd_account_check" name="BMD personal account check"
+              parent="account.menu_finance_configuration" action="bmd_account_check_action"
+              groups="account.group_account_manager" sequence="90"/>
+</odoo>

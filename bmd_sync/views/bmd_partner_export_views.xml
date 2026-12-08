@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="bmd_partner_export_rule" model="ir.rule">
+        <field name="name">BMD personal account export: company</field>
+        <field name="model_id" ref="model_bmd_partner_export"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="bmd_partner_export_state_rule" model="ir.rule">
+        <field name="name">BMD personal account export state: company</field>
+        <field name="model_id" ref="model_bmd_partner_export_state"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="bmd_partner_export_line_rule" model="ir.rule">
+        <field name="name">BMD personal account export row: company</field>
+        <field name="model_id" ref="model_bmd_partner_export_line"/>
+        <field name="domain_force">[('export_id.company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="bmd_partner_export_finding_rule" model="ir.rule">
+        <field name="name">BMD personal account export finding: company</field>
+        <field name="model_id" ref="model_bmd_partner_export_finding"/>
+        <field name="domain_force">[('export_id.company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="bmd_partner_export_view_list" model="ir.ui.view">
+        <field name="name">bmd.partner.export.list</field>
+        <field name="model">bmd.partner.export</field>
+        <field name="arch" type="xml">
+            <list string="Personal account exports" decoration-success="state == 'exported'">
+                <field name="name"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="partner_scope"/>
+                <field name="mode"/>
+                <field name="line_count"/>
+                <field name="error_count"/>
+                <field name="warning_count"/>
+                <field name="exported_on"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="bmd_partner_export_view_form" model="ir.ui.view">
+        <field name="name">bmd.partner.export.form</field>
+        <field name="model">bmd.partner.export</field>
+        <field name="arch" type="xml">
+            <form string="Personal account export">
+                <header>
+                    <button name="action_check" type="object" string="Check" class="btn-primary"
+                            invisible="state == 'exported'"/>
+                    <button name="action_export" type="object" string="Export" class="btn-primary"
+                            invisible="state != 'checked'"
+                            confirm="Write the file and remember the exported values?"/>
+                    <button name="action_download" type="object" string="Download file"
+                            invisible="state != 'exported'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,checked,exported"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-warning" role="alert" invisible="not hint">
+                        <field name="hint" nolabel="1"/>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="state == 'exported'"/></h1>
+                    </div>
+                    <group>
+                        <group string="Selection">
+                            <field name="company_id" groups="base.group_multi_company" readonly="state == 'exported'"/>
+                            <field name="partner_scope" readonly="state == 'exported'"/>
+                            <field name="partner_ids" widget="many2many_tags" readonly="state == 'exported'"/>
+                            <field name="mode" readonly="state == 'exported'"/>
+                        </group>
+                        <group string="File">
+                            <field name="delimiter" readonly="state == 'exported'"/>
+                            <field name="encoding" readonly="state == 'exported'"/>
+                            <field name="include_header" readonly="state == 'exported'"/>
+                            <field name="extra_columns" readonly="state == 'exported'"/>
+                        </group>
+                        <group string="Result">
+                            <field name="checked_on"/>
+                            <field name="exported_on"/>
+                            <field name="attachment_id"/>
+                            <field name="line_count"/>
+                            <field name="error_count"/>
+                            <field name="warning_count"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Findings" name="findings">
+                            <field name="finding_ids" readonly="1">
+                                <list decoration-danger="level == 'error'" decoration-warning="level == 'warning'">
+                                    <field name="level"/>
+                                    <field name="partner_id"/>
+                                    <field name="kind"/>
+                                    <field name="message"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Rows to export" name="lines">
+                            <field name="line_ids" readonly="1">
+                                <list>
+                                    <field name="kind"/>
+                                    <field name="account_number"/>
+                                    <field name="partner_id"/>
+                                    <field name="row_json" optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="bmd_partner_export_action" model="ir.actions.act_window">
+        <field name="name">BMD personal account export</field>
+        <field name="group_ids" eval="[(4, ref('account.group_account_manager'))]"/>
+        <field name="res_model">bmd.partner.export</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create the first personal account export</p>
+            <p>BMD needs every customer and supplier as a personal account before bookings can refer to it.
+                Check the partners first, then export the file for the BMD personal account import.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_bmd_partner_export" name="BMD personal account export"
+              parent="account.menu_finance_configuration" action="bmd_partner_export_action"
+              groups="account.group_account_manager" sequence="92"/>
+</odoo>

@@ -1,0 +1,2105 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* bmd_sync
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-06 22:34+0000\n"
+"PO-Revision-Date: 2026-11-06 22:34+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: bmd_sync
+#: model:ir.model.fields,help:bmd_sync.field_bmd_mapping_check_journal__type
+msgid ""
+"\n"
+"        Select 'Sale' for customer invoices journals.\n"
+"        Select 'Purchase' for vendor bills journals.\n"
+"        Select 'Cash', 'Bank' or 'Credit Card' for journals that are used in customer or vendor payments.\n"
+"        Select 'General' for miscellaneous operations journals.\n"
+"        "
+msgstr ""
+"\n"
+"        „Verkauf“ für Journale der Kundenrechnungen wählen.\n"
+"        „Einkauf“ für Journale der Lieferantenrechnungen wählen.\n"
+"        „Bargeld“, „Bank“ oder „Kreditkarte“ für Journale wählen, die bei Kunden- oder Lieferantenzahlungen verwendet werden.\n"
+"        „Allgemein“ für Journale sonstiger Buchungen wählen.\n"
+"        "
+
+#. module: bmd_sync
+#: model:ir.model.fields,help:bmd_sync.field_bmd_mapping_check_tax__amount_type
+msgid ""
+"\n"
+"    - Group of Taxes: The tax is a set of sub taxes.\n"
+"    - Fixed: The tax amount stays the same whatever the price.\n"
+"    - Percentage: The tax amount is a % of the price:\n"
+"        e.g 100 * (1 + 10%) = 110 (not price included)\n"
+"        e.g 110 / (1 + 10%) = 100 (price included)\n"
+"    - Percentage Tax Included: The tax amount is a division of the price:\n"
+"        e.g 180 / (1 - 10%) = 200 (not price included)\n"
+"        e.g 200 * (1 - 10%) = 180 (price included)\n"
+"        "
+msgstr ""
+"\n"
+"    - Steuergruppe: Die Steuer besteht aus mehreren Untersteuern.\n"
+"    - Fix: Der Steuerbetrag bleibt unabhängig vom Preis gleich.\n"
+"    - Prozent: Der Steuerbetrag ist ein Prozentsatz des Preises:\n"
+"        z. B. 100 * (1 + 10 %) = 110 (Preis ohne Steuer)\n"
+"        z. B. 110 / (1 + 10 %) = 100 (Preis inkl. Steuer)\n"
+"    - Prozent, im Preis enthalten: Der Steuerbetrag ist ein Teil des Preises:\n"
+"        z. B. 180 / (1 - 10 %) = 200 (Preis ohne Steuer)\n"
+"        z. B. 200 * (1 - 10 %) = 180 (Preis inkl. Steuer)\n"
+"        "
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/wizard/bmd_account_check.py:0
+msgid ""
+"%(count)s accounts are now flagged as collective accounts: %(accounts)s."
+msgstr ""
+"%(count)s Konten sind jetzt als Sammelkonten gekennzeichnet: %(accounts)s."
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/res_company.py:0
+msgid ""
+"%(created)s accounts created, %(existing)s partners already had one, "
+"%(collective)s partners still have postings on a collective account (use the"
+" migration assistant)."
+msgstr ""
+"%(created)s Konten angelegt, %(existing)s Partner hatten schon eines, "
+"%(collective)s Partner haben noch Buchungen auf einem Sammelkonto "
+"(Umstellungsassistent verwenden)."
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_partner_export.py:0
+msgid ""
+"%(field)s has %(length)s characters, the documented field length is "
+"%(limit)s."
+msgstr ""
+"%(field)s hat %(length)s Zeichen, die dokumentierte Feldlänge beträgt "
+"%(limit)s."
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_export.py:0
+msgid ""
+"%(hidden)s of the %(count)s entries of this export belong to companies you "
+"cannot access. Select all their companies in the company switcher before you"
+" revert."
+msgstr ""
+"%(hidden)s der %(count)s Buchungen dieses Exports gehören zu Unternehmen, "
+"auf die Sie keinen Zugriff haben. Wählen Sie vor dem Zurücknehmen im "
+"Unternehmenswähler alle zugehörigen Unternehmen aus."
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/account_move.py:0
+msgid ""
+"%(partners)s still has older postings on a collective account, so this entry"
+" stays on it. Move the old postings with the migration assistant (Accounting"
+" > Configuration > BMD migrate to personal accounts)."
+msgstr ""
+"%(partners)s hat noch ältere Buchungen auf einem Sammelkonto, deshalb bleibt"
+" diese Buchung darauf. Verschieben Sie die alten Buchungen mit dem "
+"Umstellungsassistenten (Buchhaltung > Konfiguration > BMD auf Personenkonten"
+" umstellen)."
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_export.py:0
+msgid ""
+"%(when)s %(user)s: reverted, %(count)s of %(expected)s entries released "
+"(file checksum %(checksum)s). The file is deleted; a file that was already "
+"imported into BMD is not undone there."
+msgstr ""
+"%(when)s %(user)s: zurückgenommen, %(count)s von %(expected)s Buchungen "
+"freigegeben (Prüfsumme der Datei %(checksum)s). Die Datei ist gelöscht; eine"
+" Datei, die bereits in BMD importiert wurde, wird dort nicht rückgängig "
+"gemacht."
+
+#. module: bmd_sync
+#: model:ir.model.constraint,message:bmd_sync.constraint_bmd_partner_export_state_partner_company_kind_uniq
+msgid "A partner has one export state per company and kind."
+msgstr "Ein Partner hat je Unternehmen und Art nur einen Exportstand."
+
+#. module: bmd_sync
+#: model:ir.model,name:bmd_sync.model_account_account
+msgid "Account"
+msgstr "Konto"
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/wizard/bmd_account_migrate.py:0
+msgid "Account %s created."
+msgstr "Konto %s angelegt."
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/wizard/bmd_account_migrate.py:0
+msgid "Account %s."
+msgstr "Konto %s."
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export_line__account_number
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export_state__account_number
+msgid "Account Number"
+msgstr "Kontonummer"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_migrate_line__account_type
+msgid "Account Type"
+msgstr "Kontotyp"
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_partner_export.py:0
+msgid "Account number %(number)s is not a number of 5 to 9 digits."
+msgstr "Die Kontonummer %(number)s hat nicht 5 bis 9 Ziffern."
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_partner_export.py:0
+msgid ""
+"Account number %(number)s is outside the range %(low)s - %(high)s of the "
+"company."
+msgstr ""
+"Die Kontonummer %(number)s liegt außerhalb des Bereichs %(low)s - %(high)s "
+"des Unternehmens."
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_partner_export.py:0
+msgid "Account number %(number)s is used by several partners: %(names)s."
+msgstr ""
+"Die Kontonummer %(number)s wird von mehreren Partnern verwendet: %(names)s."
+
+#. module: bmd_sync
+#: model:ir.model.fields,help:bmd_sync.field_bmd_account_check_line__personal_account_id
+msgid ""
+"Account the partner is set to now. Empty: the partner has none and new "
+"postings fall on the collective account."
+msgstr ""
+"Konto, auf das der Partner aktuell eingestellt ist. Leer: Der Partner hat "
+"keines, neue Buchungen fallen auf das Sammelkonto."
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export__extra_columns
+msgid "Additional columns"
+msgstr "Zusätzliche Spalten"
+
+#. module: bmd_sync
+#: model:ir.model.fields.selection,name:bmd_sync.selection__bmd_partner_export__mode__all
+msgid "All"
+msgstr "Alle"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_export__duplicate_count
+msgid "Already exported entries"
+msgstr "Bereits exportierte Buchungen"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_mapping_check_tax__amount
+msgid "Amount"
+msgstr "Betrag"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_res_company__bmd_amount_mode
+msgid "Amount sign"
+msgstr "Vorzeichen des Betrags"
+
+#. module: bmd_sync
+#: model:ir.model.fields,help:bmd_sync.field_bmd_account_check__threshold
+msgid "An account used by at least this many partners counts as collective."
+msgstr ""
+"Ein Konto, das von mindestens so vielen Partnern verwendet wird, gilt als "
+"Sammelkonto."
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_export.py:0
+msgid "An exported booking export cannot be changed. Revert it first."
+msgstr ""
+"Ein exportierter Buchungsexport kann nicht geändert werden. Nehmen Sie ihn "
+"zuerst zurück."
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_export.py:0
+msgid "An exported booking export cannot be deleted. Revert it first."
+msgstr ""
+"Ein exportierter Buchungsexport kann nicht gelöscht werden. Nehmen Sie ihn "
+"zuerst zurück."
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_partner_export.py:0
+msgid "An exported file cannot be changed. Create a new export."
+msgstr ""
+"Eine exportierte Datei kann nicht geändert werden. Legen Sie einen neuen "
+"Export an."
+
+#. module: bmd_sync
+#: model_terms:ir.ui.view,arch_db:bmd_sync.bmd_account_migrate_view_form
+msgid "Analyse (dry run)"
+msgstr "Analysieren (Probelauf)"
+
+#. module: bmd_sync
+#: model_terms:ir.ui.view,arch_db:bmd_sync.bmd_account_migrate_view_form
+msgid "Analyse again"
+msgstr "Erneut analysieren"
+
+#. module: bmd_sync
+#: model:ir.model.fields.selection,name:bmd_sync.selection__bmd_account_migrate__state__analysed
+msgid "Analysed"
+msgstr "Analysiert"
+
+#. module: bmd_sync
+#: model_terms:ir.ui.view,arch_db:bmd_sync.bmd_mapping_check_view_form
+msgid "Apply"
+msgstr "Übernehmen"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export__attachment_id
+msgid "Attachment"
+msgstr "Anhang"
+
+#. module: bmd_sync
+#: model_terms:ir.ui.view,arch_db:bmd_sync.view_account_journal_form_bmd
+#: model_terms:ir.ui.view,arch_db:bmd_sync.view_company_form_bmd
+msgid "BMD"
+msgstr "BMD"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_account_journal__bmd_mappe
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_mapping_check_journal__bmd_mappe
+msgid "BMD Fibu folder"
+msgstr "BMD-Fibu-Mappe"
+
+#. module: bmd_sync
+#: model:ir.actions.act_window,name:bmd_sync.bmd_export_action
+#: model:ir.model,name:bmd_sync.model_bmd_export
+#: model:ir.ui.menu,name:bmd_sync.menu_bmd_export
+#: model_terms:ir.ui.view,arch_db:bmd_sync.bmd_export_view_form
+msgid "BMD booking export"
+msgstr "BMD-Buchungsexport"
+
+#. module: bmd_sync
+#: model:ir.model,name:bmd_sync.model_bmd_export_finding
+msgid "BMD booking export finding"
+msgstr "BMD-Buchungsexport: Befund"
+
+#. module: bmd_sync
+#: model_terms:ir.ui.view,arch_db:bmd_sync.bmd_export_view_list
+msgid "BMD booking exports"
+msgstr "BMD-Buchungsexporte"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_account_journal__bmd_symbol
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_mapping_check_journal__bmd_symbol
+msgid "BMD booking symbol"
+msgstr "BMD-Buchungssymbol"
+
+#. module: bmd_sync
+#: model:ir.model.fields,help:bmd_sync.field_bmd_partner_export__delimiter
+msgid ""
+"BMD documentation prefers the tab, because commas and semicolons occur in "
+"company names."
+msgstr ""
+"Die BMD-Dokumentation bevorzugt den Tabulator, weil Kommas und Strichpunkte "
+"in Firmennamen vorkommen."
+
+#. module: bmd_sync
+#: model:ir.model.fields,help:bmd_sync.field_bmd_partner_export__include_header
+msgid ""
+"BMD documents the personal account import without a header row. Switch this "
+"off if the import in BMD is set up that way."
+msgstr ""
+"BMD dokumentiert den Personenkonten-Import ohne Kopfzeile. Schalten Sie das "
+"aus, wenn der Import in BMD so eingerichtet ist."
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_account_bank_statement_line__bmd_export_id
+#: model:ir.model.fields,field_description:bmd_sync.field_account_move__bmd_export_id
+msgid "BMD export"
+msgstr "BMD-Export"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_account_bank_statement_line__bmd_export_date
+#: model:ir.model.fields,field_description:bmd_sync.field_account_move__bmd_export_date
+msgid "BMD export date"
+msgstr "BMD-Exportdatum"
+
+#. module: bmd_sync
+#: model:ir.actions.act_window,name:bmd_sync.bmd_mapping_check_action
+#: model:ir.model,name:bmd_sync.model_bmd_mapping_check
+#: model_terms:ir.ui.view,arch_db:bmd_sync.bmd_mapping_check_view_form
+msgid "BMD mapping check"
+msgstr "BMD-Zuordnungsprüfung"
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/wizard/mapping_check.py:0
+msgid "BMD mapping check %(company)s %(start)s - %(end)s"
+msgstr "BMD-Zuordnungsprüfung %(company)s %(start)s - %(end)s"
+
+#. module: bmd_sync
+#: model:ir.model,name:bmd_sync.model_bmd_mapping_check_journal
+msgid "BMD mapping check journal"
+msgstr "BMD-Zuordnungsprüfung: Journal"
+
+#. module: bmd_sync
+#: model:ir.model,name:bmd_sync.model_bmd_mapping_check_tax
+msgid "BMD mapping check tax"
+msgstr "BMD-Zuordnungsprüfung: Steuer"
+
+#. module: bmd_sync
+#: model:ir.ui.menu,name:bmd_sync.menu_bmd_account_migrate
+msgid "BMD migrate to personal accounts"
+msgstr "BMD auf Personenkonten umstellen"
+
+#. module: bmd_sync
+#: model_terms:ir.actions.act_window,help:bmd_sync.bmd_partner_export_action
+msgid ""
+"BMD needs every customer and supplier as a personal account before bookings can refer to it.\n"
+"                Check the partners first, then export the file for the BMD personal account import."
+msgstr ""
+"BMD braucht jeden Kunden und Lieferanten als Personenkonto, bevor Buchungen darauf verweisen können.\n"
+"                Prüfen Sie zuerst die Partner und exportieren Sie dann die Datei für den BMD-Personenkonten-Import."
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/wizard/bmd_account_migrate.py:0
+msgid "BMD personal account %s created."
+msgstr "BMD-Personenkonto %s angelegt."
+
+#. module: bmd_sync
+#: model:ir.model,name:bmd_sync.model_bmd_account_check
+#: model:ir.ui.menu,name:bmd_sync.menu_bmd_account_check
+msgid "BMD personal account check"
+msgstr "BMD-Personenkonten-Prüfung"
+
+#. module: bmd_sync
+#: model:ir.model,name:bmd_sync.model_bmd_account_check_line
+msgid "BMD personal account check finding"
+msgstr "BMD-Personenkonten-Prüfung: Befund"
+
+#. module: bmd_sync
+#: model:ir.actions.act_window,name:bmd_sync.bmd_partner_export_action
+#: model:ir.model,name:bmd_sync.model_bmd_partner_export
+#: model:ir.ui.menu,name:bmd_sync.menu_bmd_partner_export
+msgid "BMD personal account export"
+msgstr "BMD-Personenkonten-Export"
+
+#. module: bmd_sync
+#: model:ir.model,name:bmd_sync.model_bmd_partner_export_finding
+msgid "BMD personal account export finding"
+msgstr "BMD-Personenkonten-Export: Befund"
+
+#. module: bmd_sync
+#: model:ir.model,name:bmd_sync.model_bmd_partner_export_line
+msgid "BMD personal account export row"
+msgstr "BMD-Personenkonten-Export: Zeile"
+
+#. module: bmd_sync
+#: model:ir.model,name:bmd_sync.model_bmd_partner_export_state
+msgid "BMD personal account export state"
+msgstr "BMD-Personenkonten-Export: Exportstand"
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/wizard/bmd_account_migrate.py:0
+msgid ""
+"BMD personal account migration: %(count)s items on %(old)s moved to %(new)s."
+msgstr ""
+"BMD-Personenkonten-Umstellung: %(count)s Posten von %(old)s auf %(new)s "
+"verschoben."
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/wizard/bmd_account_migrate.py:0
+msgid "BMD personal account migration: %s"
+msgstr "BMD-Personenkonten-Umstellung: %s"
+
+#. module: bmd_sync
+#: model:ir.ui.menu,name:bmd_sync.menu_bmd_mapping_check
+msgid "BMD tax and journal mapping"
+msgstr "BMD-Zuordnung von Steuern und Journalen"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_account_tax__bmd_steuercode
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_mapping_check_tax__bmd_steuercode
+msgid "BMD tax code"
+msgstr "BMD-Steuercode"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_check_line__balance
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_migrate_line__balance
+msgid "Balance"
+msgstr "Saldo"
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/wizard/bmd_account_migrate.py:0
+msgid "Balance, open amount or reconciliation of %s changed by the move."
+msgstr ""
+"Saldo, offener Betrag oder Abstimmung von %s hat sich durch die Verschiebung"
+" geändert."
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/wizard/bmd_account_migrate.py:0
+msgid ""
+"Batch of %(total)s: %(counts)s. Totals per account type are unchanged. "
+"Remaining: %(a)s stage A, %(b)s stage B."
+msgstr ""
+"Stapel mit %(total)s: %(counts)s. Die Summen je Kontotyp sind unverändert. "
+"Offen: %(a)s Stufe A, %(b)s Stufe B."
+
+#. module: bmd_sync
+#: model:ir.model.fields.selection,name:bmd_sync.selection__bmd_account_migrate_line__state__blocked
+msgid "Blocked"
+msgstr "Gesperrt"
+
+#. module: bmd_sync
+#: model:ir.model.fields,help:bmd_sync.field_account_bank_statement_line__bmd_export_id
+#: model:ir.model.fields,help:bmd_sync.field_account_move__bmd_export_id
+msgid ""
+"Booking export that contains this entry. An entry belongs to at most one "
+"export."
+msgstr ""
+"Buchungsexport, der diese Buchung enthält. Eine Buchung gehört zu höchstens "
+"einem Export."
+
+#. module: bmd_sync
+#: model_terms:ir.ui.view,arch_db:bmd_sync.view_company_form_bmd
+msgid "Booking file"
+msgstr "Buchungsdatei"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_res_company__bmd_booking_columns
+#: model_terms:ir.ui.view,arch_db:bmd_sync.view_company_form_bmd
+msgid "Booking file columns"
+msgstr "Spalten der Buchungsdatei"
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/res_company.py:0
+msgid "Booking file columns and headers must be unique."
+msgstr "Spalten und Überschriften der Buchungsdatei müssen eindeutig sein."
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_res_company__bmd_booking_date_format
+msgid "Booking file date format"
+msgstr "Datumsformat der Buchungsdatei"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_res_company__bmd_booking_decimal_sep
+msgid "Booking file decimal separator"
+msgstr "Dezimaltrennzeichen der Buchungsdatei"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_res_company__bmd_booking_delimiter
+msgid "Booking file delimiter"
+msgstr "Trennzeichen der Buchungsdatei"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_res_company__bmd_booking_encoding
+msgid "Booking file encoding"
+msgstr "Kodierung der Buchungsdatei"
+
+#. module: bmd_sync
+#: model:ir.model.fields,help:bmd_sync.field_account_journal__bmd_symbol
+msgid ""
+"Buchungssymbol in BMD NTCS (e.g. ER, AR, BK, KA). Empty: the export reports "
+"the journal as unmapped."
+msgstr ""
+"Buchungssymbol in BMD NTCS (z. B. ER, AR, BK, KA). Leer: Der Export meldet "
+"das Journal als nicht zugeordnet."
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_check_line__check_id
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_mapping_check_journal__check_id
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_mapping_check_tax__check_id
+#: model_terms:ir.ui.view,arch_db:bmd_sync.bmd_account_check_view_form
+#: model_terms:ir.ui.view,arch_db:bmd_sync.bmd_export_view_form
+#: model_terms:ir.ui.view,arch_db:bmd_sync.bmd_mapping_check_view_form
+#: model_terms:ir.ui.view,arch_db:bmd_sync.bmd_partner_export_view_form
+msgid "Check"
+msgstr "Prüfen"
+
+#. module: bmd_sync
+#: model:ir.model.fields.selection,name:bmd_sync.selection__bmd_export__state__checked
+#: model:ir.model.fields.selection,name:bmd_sync.selection__bmd_partner_export__state__checked
+msgid "Checked"
+msgstr "Geprüft"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_export__checked_checksum
+msgid "Checked Checksum"
+msgstr "Geprüfte Prüfsumme"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_export__checked_on
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export__checked_on
+msgid "Checked On"
+msgstr "Geprüft am"
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_partner_export.py:0
+msgid "City"
+msgstr "Ort"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_account_account__bmd_collective
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_check_line__account_id
+msgid "Collective account"
+msgstr "Sammelkonto"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_check__threshold
+msgid "Collective account threshold (partners)"
+msgstr "Schwelle für Sammelkonten (Partner)"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_migrate_line__collective_account_ids
+msgid "Collective accounts"
+msgstr "Sammelkonten"
+
+#. module: bmd_sync
+#: model:ir.model.fields.selection,name:bmd_sync.selection__bmd_partner_export__delimiter__,
+msgid "Comma"
+msgstr "Komma"
+
+#. module: bmd_sync
+#: model:ir.model.fields,help:bmd_sync.field_res_company__bmd_booking_columns
+msgid ""
+"Comma separated column keys in file order. 'key:Header' sets a header that "
+"differs from the key. Keys: satzart, konto, gkonto, belegnr, belegdatum, "
+"buchdatum, periode, steuercode, buchcode, betrag, prozent, steuer, fwbetrag,"
+" fwsteuer, waehrung, text, buchsymbol, mappe, extbelegnr."
+msgstr ""
+"Durch Komma getrennte Spaltenschlüssel in Dateireihenfolge. "
+"„Schlüssel:Überschrift“ setzt eine Überschrift, die vom Schlüssel abweicht. "
+"Schlüssel: satzart, konto, gkonto, belegnr, belegdatum, buchdatum, periode, "
+"steuercode, buchcode, betrag, prozent, steuer, fwbetrag, fwsteuer, waehrung,"
+" text, buchsymbol, mappe, extbelegnr. Die Datei braucht mindestens konto, "
+"gkonto, betrag und buchcode."
+
+#. module: bmd_sync
+#: model:ir.model.fields,help:bmd_sync.field_bmd_partner_export__extra_columns
+msgid ""
+"Comma separated keys of columns that are not documented for the BMD import: "
+"phone, email, website, iban, kind. Confirm them with the BMD installation "
+"first."
+msgstr ""
+"Durch Komma getrennte Schlüssel von Spalten, die für den BMD-Import nicht "
+"dokumentiert sind: phone, email, website, iban, kind. Bestätigen Sie sie "
+"zuerst mit der BMD-Installation."
+
+#. module: bmd_sync
+#: model:ir.model,name:bmd_sync.model_res_company
+msgid "Companies"
+msgstr "Unternehmen"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_check__company_id
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_migrate__company_id
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_export__company_id
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_mapping_check__company_id
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export__company_id
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export_state__company_id
+msgid "Company"
+msgstr "Unternehmen"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_mapping_check_tax__conflict
+msgid "Conflict"
+msgstr "Konflikt"
+
+#. module: bmd_sync
+#: model:ir.model,name:bmd_sync.model_res_partner
+msgid "Contact"
+msgstr "Kontakt"
+
+#. module: bmd_sync
+#: model_terms:ir.ui.view,arch_db:bmd_sync.bmd_export_view_form
+msgid "Control totals"
+msgstr "Kontrollsummen"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_migrate__count_blocked
+msgid "Count Blocked"
+msgstr "Anzahl gesperrt"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_migrate__count_done
+msgid "Count Done"
+msgstr "Anzahl erledigt"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_migrate__count_failed
+msgid "Count Failed"
+msgstr "Anzahl fehlgeschlagen"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_migrate__count_ready_a
+msgid "Count Ready A"
+msgstr "Anzahl bereit Stufe A"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_migrate__count_ready_b
+msgid "Count Ready B"
+msgstr "Anzahl bereit Stufe B"
+
+#. module: bmd_sync
+#: model_terms:ir.ui.view,arch_db:bmd_sync.view_company_form_bmd
+msgid "Create missing personal accounts"
+msgstr "Fehlende Personenkonten anlegen"
+
+#. module: bmd_sync
+#: model_terms:ir.actions.act_window,help:bmd_sync.bmd_export_action
+msgid "Create the first BMD booking export"
+msgstr "Ersten BMD-Buchungsexport anlegen"
+
+#. module: bmd_sync
+#: model_terms:ir.actions.act_window,help:bmd_sync.bmd_partner_export_action
+msgid "Create the first personal account export"
+msgstr "Ersten Personenkonten-Export anlegen"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_check__create_uid
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_check_line__create_uid
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_migrate__create_uid
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_migrate_line__create_uid
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_export__create_uid
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_export_finding__create_uid
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_mapping_check__create_uid
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_mapping_check_journal__create_uid
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_mapping_check_tax__create_uid
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export__create_uid
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export_finding__create_uid
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export_line__create_uid
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export_state__create_uid
+msgid "Created by"
+msgstr "Erstellt von"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_check__create_date
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_check_line__create_date
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_migrate__create_date
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_migrate_line__create_date
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_export__create_date
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_export_finding__create_date
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_mapping_check__create_date
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_mapping_check_journal__create_date
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_mapping_check_tax__create_date
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export__create_date
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export_finding__create_date
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export_line__create_date
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export_state__create_date
+msgid "Created on"
+msgstr "Erstellt am"
+
+#. module: bmd_sync
+#: model_terms:ir.ui.view,arch_db:bmd_sync.view_company_form_bmd
+msgid ""
+"Creates an own account for every customer and supplier that has none and no "
+"postings on a collective account. Continue?"
+msgstr ""
+"Legt für jeden Kunden und Lieferanten ohne eigenes Konto und ohne Buchungen "
+"auf einem Sammelkonto ein eigenes Konto an. Fortfahren?"
+
+#. module: bmd_sync
+#: model:ir.model.fields,help:bmd_sync.field_bmd_export__odoo_credit
+msgid "Credit items of the selected entries, netted per account and entry."
+msgstr ""
+"Habenpositionen der ausgewählten Buchungen, je Konto und Buchung saldiert."
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_check_line__company_currency_id
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_export__currency_id
+msgid "Currency"
+msgstr "Währung"
+
+#. module: bmd_sync
+#: model:ir.model,website_form_label:bmd_sync.model_res_partner
+#: model:ir.model.fields.selection,name:bmd_sync.selection__bmd_partner_export_finding__kind__customer
+#: model:ir.model.fields.selection,name:bmd_sync.selection__bmd_partner_export_line__kind__customer
+#: model:ir.model.fields.selection,name:bmd_sync.selection__bmd_partner_export_state__kind__customer
+msgid "Customer"
+msgstr "Kunde"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_res_company__bmd_debitor_from
+msgid "Customer accounts from"
+msgstr "Kundenkonten von"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_res_company__bmd_debitor_to
+msgid "Customer accounts to"
+msgstr "Kundenkonten bis"
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/res_company.py:0
+msgid "Customer and supplier account ranges must not overlap."
+msgstr ""
+"Die Kontenbereiche für Kunden und Lieferanten dürfen sich nicht "
+"überschneiden."
+
+#. module: bmd_sync
+#: model:ir.model.fields.selection,name:bmd_sync.selection__bmd_partner_export__partner_scope__customer
+msgid "Customers"
+msgstr "Kunden"
+
+#. module: bmd_sync
+#: model:ir.model.fields.selection,name:bmd_sync.selection__bmd_partner_export__partner_scope__both
+msgid "Customers and suppliers"
+msgstr "Kunden und Lieferanten"
+
+#. module: bmd_sync
+#: model_terms:ir.ui.view,arch_db:bmd_sync.view_company_form_bmd
+msgid ""
+"Customers and suppliers get their own account when they are created, when they become a\n"
+"                                customer or supplier, and when an entry is posted. Partners that existed before need the\n"
+"                                buttons below once."
+msgstr ""
+"Kunden und Lieferanten bekommen ihr eigenes Konto, wenn sie angelegt werden,"
+" wenn sie zum Kunden oder Lieferanten werden und wenn eine Buchung gebucht "
+"wird. Alte Buchungen auf einem Sammelkonto bleiben, bis sie mit dem "
+"Umstellungsassistenten verschoben werden."
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_export__date_from
+msgid "Date From"
+msgstr "Datum von"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_export__date_to
+msgid "Date To"
+msgstr "Datum bis"
+
+#. module: bmd_sync
+#: model:ir.model.fields,help:bmd_sync.field_bmd_export__odoo_debit
+msgid ""
+"Debit items of the selected entries, netted per account and entry (a "
+"discount line on the same account reduces the item), so the figure is "
+"comparable with the file total."
+msgstr ""
+"Sollpositionen der ausgewählten Buchungen, je Konto und Buchung saldiert "
+"(eine Rabattzeile auf demselben Konto mindert die Position), damit der Wert "
+"mit der Summe der Datei vergleichbar ist."
+
+#. module: bmd_sync
+#: model:ir.model.fields.selection,name:bmd_sync.selection__res_company__bmd_amount_mode__signed
+msgid "Debit positive, credit negative (code column kept)"
+msgstr "Soll positiv, Haben negativ (Spalte mit dem Buchcode bleibt)"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export__delimiter
+msgid "Delimiter"
+msgstr "Trennzeichen"
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/res_company.py:0
+msgid "Delimiter and decimal separator must differ."
+msgstr "Trennzeichen und Dezimaltrennzeichen müssen verschieden sein."
+
+#. module: bmd_sync
+#: model_terms:ir.ui.view,arch_db:bmd_sync.bmd_account_check_view_form
+msgid "Detect collective accounts"
+msgstr "Sammelkonten erkennen"
+
+#. module: bmd_sync
+#: model:ir.model.fields,help:bmd_sync.field_bmd_mapping_check_tax__type_tax_use
+msgid ""
+"Determines where the tax is selectable. Note: 'None' means a tax can't be "
+"used by itself, however it can still be used in a group. 'adjustment' is "
+"used to perform tax adjustment."
+msgstr ""
+"Legt fest, wo die Steuer wählbar ist. Hinweis: „Keine“ bedeutet, dass die "
+"Steuer nicht allein verwendet werden kann, aber in einer Gruppe. „Anpassung“"
+" dient der Steuerkorrektur."
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_account_account__display_name
+#: model:ir.model.fields,field_description:bmd_sync.field_account_journal__display_name
+#: model:ir.model.fields,field_description:bmd_sync.field_account_move__display_name
+#: model:ir.model.fields,field_description:bmd_sync.field_account_tax__display_name
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_check__display_name
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_check_line__display_name
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_migrate__display_name
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_migrate_line__display_name
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_export__display_name
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_export_finding__display_name
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_mapping_check__display_name
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_mapping_check_journal__display_name
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_mapping_check_tax__display_name
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export__display_name
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export_finding__display_name
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export_line__display_name
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export_state__display_name
+#: model:ir.model.fields,field_description:bmd_sync.field_res_company__display_name
+#: model:ir.model.fields,field_description:bmd_sync.field_res_partner__display_name
+msgid "Display Name"
+msgstr "Anzeigename"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_res_company__bmd_belegnr_mode
+msgid "Document number"
+msgstr "Belegnummer"
+
+#. module: bmd_sync
+#: model:ir.model.fields.selection,name:bmd_sync.selection__bmd_account_migrate_line__state__done
+msgid "Done"
+msgstr "Erledigt"
+
+#. module: bmd_sync
+#: model_terms:ir.ui.view,arch_db:bmd_sync.bmd_export_view_form
+#: model_terms:ir.ui.view,arch_db:bmd_sync.bmd_partner_export_view_form
+msgid "Download file"
+msgstr "Datei herunterladen"
+
+#. module: bmd_sync
+#: model:ir.model.fields.selection,name:bmd_sync.selection__bmd_export__state__draft
+#: model:ir.model.fields.selection,name:bmd_sync.selection__bmd_partner_export__state__draft
+msgid "Draft"
+msgstr "Entwurf"
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/wizard/bmd_account_migrate.py:0
+msgid ""
+"Dry run: nothing was changed. Stage A would create %(a)s accounts, stage B "
+"would additionally move the postings of %(b)s partner accounts, %(blocked)s "
+"are blocked (see the reason)."
+msgstr ""
+"Probelauf: Es wurde nichts geändert. Stufe A würde %(a)s Konten anlegen, "
+"Stufe B zusätzlich die Buchungen von %(b)s Partnerkonten verschieben, "
+"%(blocked)s sind gesperrt (siehe Grund)."
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_partner_export.py:0
+msgid "Email"
+msgstr "E-Mail"
+
+#. module: bmd_sync
+#: model:ir.model.fields,help:bmd_sync.field_bmd_export__journal_ids
+msgid "Empty: all journals."
+msgstr "Leer: alle Journale."
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export__encoding
+msgid "Encoding"
+msgstr "Kodierung"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_migrate_line__move_count
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_mapping_check_journal__move_count
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_mapping_check_tax__move_count
+#: model_terms:ir.ui.view,arch_db:bmd_sync.bmd_export_view_form
+msgid "Entries"
+msgstr "Buchungen"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_export_finding__move_id
+msgid "Entry"
+msgstr "Buchung"
+
+#. module: bmd_sync
+#: model:ir.model.fields.selection,name:bmd_sync.selection__bmd_export_finding__severity__error
+#: model:ir.model.fields.selection,name:bmd_sync.selection__bmd_partner_export_finding__level__error
+msgid "Error"
+msgstr "Fehler"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_export__error_count
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export__error_count
+msgid "Error Count"
+msgstr "Anzahl Fehler"
+
+#. module: bmd_sync
+#: model:ir.model.fields.selection,name:bmd_sync.selection__res_company__bmd_tax_mode__lines
+msgid "Every journal item as its own row (no tax code)"
+msgstr "Jede Buchungszeile als eigene Zeile (kein Steuercode)"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_export_finding__export_id
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export_finding__export_id
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export_line__export_id
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export_state__export_id
+#: model_terms:ir.ui.view,arch_db:bmd_sync.bmd_export_view_form
+#: model_terms:ir.ui.view,arch_db:bmd_sync.bmd_partner_export_view_form
+msgid "Export"
+msgstr "Export"
+
+#. module: bmd_sync
+#: model:ir.model.fields.selection,name:bmd_sync.selection__bmd_export__state__exported
+#: model:ir.model.fields.selection,name:bmd_sync.selection__bmd_partner_export__state__exported
+msgid "Exported"
+msgstr "Exportiert"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_export__exported_on
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export__exported_on
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export_state__exported_on
+msgid "Exported On"
+msgstr "Exportiert am"
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_export.py:0
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_export__move_ids
+msgid "Exported entries"
+msgstr "Exportierte Buchungen"
+
+#. module: bmd_sync
+#: model:ir.model.fields.selection,name:bmd_sync.selection__bmd_account_migrate_line__state__failed
+msgid "Failed"
+msgstr "Fehlgeschlagen"
+
+#. module: bmd_sync
+#: model:ir.model.fields,help:bmd_sync.field_account_journal__bmd_mappe
+msgid "Fibu-Mappe in BMD NTCS the bookings of this journal are imported into."
+msgstr ""
+"Fibu-Mappe in BMD NTCS, in die die Buchungen dieses Journals importiert "
+"werden."
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_export__attachment_id
+#: model_terms:ir.ui.view,arch_db:bmd_sync.bmd_partner_export_view_form
+msgid "File"
+msgstr "Datei"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_export__file_credit
+msgid "File credit total"
+msgstr "Habensumme der Datei"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_export__file_debit
+msgid "File debit total"
+msgstr "Sollsumme der Datei"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_check__line_ids
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_export__finding_ids
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export__finding_ids
+#: model_terms:ir.ui.view,arch_db:bmd_sync.bmd_export_view_form
+#: model_terms:ir.ui.view,arch_db:bmd_sync.bmd_partner_export_view_form
+msgid "Findings"
+msgstr "Befunde"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_mapping_check__date_from
+msgid "From"
+msgstr "Von"
+
+#. module: bmd_sync
+#: model:ir.model.fields.selection,name:bmd_sync.selection__res_company__bmd_belegnr_mode__name
+msgid "Full entry number"
+msgstr "Vollständige Buchungsnummer"
+
+#. module: bmd_sync
+#: model:ir.model.fields.selection,name:bmd_sync.selection__res_company__bmd_tax_mode__gross
+msgid "Gross amount with tax code (tax lines are folded in)"
+msgstr "Bruttobetrag mit Steuercode (Steuerzeilen werden eingerechnet)"
+
+#. module: bmd_sync
+#: model:ir.model.fields,help:bmd_sync.field_res_company__bmd_tax_mode
+msgid ""
+"Gross: one row per account pair with the gross amount and the BMD tax code, "
+"BMD books the tax itself. Lines: the Odoo tax lines are exported like any "
+"other account, no tax code is written."
+msgstr ""
+"Brutto: eine Zeile je Kontopaar mit dem Bruttobetrag und dem BMD-Steuercode,"
+" BMD bucht die Steuer selbst. Zeilen: Die Odoo-Steuerzeilen werden wie jedes"
+" andere Konto exportiert, es wird kein Steuercode geschrieben."
+
+#. module: bmd_sync
+#: model:ir.model.fields,help:bmd_sync.field_bmd_partner_export_state__row_hash
+msgid ""
+"Hash of the exported row values; a change means the partner is exported "
+"again."
+msgstr ""
+"Hash der exportierten Zeilenwerte; bei einer Änderung wird der Partner "
+"erneut exportiert."
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export__include_header
+msgid "Header row"
+msgstr "Kopfzeile"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_export__hint
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export__hint
+msgid "Hint"
+msgstr "Hinweis"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_migrate__confirm_stage_b
+msgid "I confirm moving the old postings"
+msgstr "Ich bestätige das Verschieben der alten Buchungen"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_account_account__id
+#: model:ir.model.fields,field_description:bmd_sync.field_account_journal__id
+#: model:ir.model.fields,field_description:bmd_sync.field_account_move__id
+#: model:ir.model.fields,field_description:bmd_sync.field_account_tax__id
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_check__id
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_check_line__id
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_migrate__id
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_migrate_line__id
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_export__id
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_export_finding__id
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_mapping_check__id
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_mapping_check_journal__id
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_mapping_check_tax__id
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export__id
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export_finding__id
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export_line__id
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export_state__id
+#: model:ir.model.fields,field_description:bmd_sync.field_res_company__id
+#: model:ir.model.fields,field_description:bmd_sync.field_res_partner__id
+msgid "ID"
+msgstr "ID"
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_partner_export.py:0
+msgid "Incomplete address, missing: %(missing)s."
+msgstr "Unvollständige Adresse, es fehlt: %(missing)s."
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/res_company.py:0
+msgid "Invalid account number range %(low)s - %(high)s."
+msgstr "Ungültiger Kontonummernbereich %(low)s - %(high)s."
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/res_company.py:0
+msgid "Invalid encoding or date format for the booking file."
+msgstr ""
+"Ungültige Kodierung oder ungültiges Datumsformat für die Buchungsdatei."
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_export__zero_line_count
+msgid "Items without amount"
+msgstr "Positionen ohne Betrag"
+
+#. module: bmd_sync
+#: model:ir.model,name:bmd_sync.model_account_journal
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_mapping_check_journal__journal_id
+msgid "Journal"
+msgstr "Journal"
+
+#. module: bmd_sync
+#: model:ir.model,name:bmd_sync.model_account_move
+msgid "Journal Entry"
+msgstr "Buchungssatz"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_export__journal_ids
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_mapping_check__journal_line_ids
+msgid "Journals"
+msgstr "Journale"
+
+#. module: bmd_sync
+#: model_terms:ir.ui.view,arch_db:bmd_sync.bmd_mapping_check_view_form
+msgid "Journals with entries in the period"
+msgstr "Journale mit Buchungen im Zeitraum"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export_finding__kind
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export_line__kind
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export_state__kind
+msgid "Kind"
+msgstr "Art"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_check__write_uid
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_check_line__write_uid
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_migrate__write_uid
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_migrate_line__write_uid
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_export__write_uid
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_export_finding__write_uid
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_mapping_check__write_uid
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_mapping_check_journal__write_uid
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_mapping_check_tax__write_uid
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export__write_uid
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export_finding__write_uid
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export_line__write_uid
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export_state__write_uid
+msgid "Last Updated by"
+msgstr "Zuletzt aktualisiert von"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_check__write_date
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_check_line__write_date
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_migrate__write_date
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_migrate_line__write_date
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_export__write_date
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_export_finding__write_date
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_mapping_check__write_date
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_mapping_check_journal__write_date
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_mapping_check_tax__write_date
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export__write_date
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export_finding__write_date
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export_line__write_date
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export_state__write_date
+msgid "Last Updated on"
+msgstr "Zuletzt aktualisiert am"
+
+#. module: bmd_sync
+#: model:ir.model.fields.selection,name:bmd_sync.selection__res_company__bmd_belegnr_mode__digits
+msgid "Last group of digits of the entry number"
+msgstr "Letzte Ziffernfolge der Buchungsnummer"
+
+#. module: bmd_sync
+#: model:ir.model.fields,help:bmd_sync.field_bmd_account_migrate__partner_ids
+msgid ""
+"Leave empty for every customer and supplier. Fill it for a pilot run with a "
+"few partners."
+msgstr ""
+"Leer lassen für alle Kunden und Lieferanten. Füllen für einen Pilotlauf mit "
+"wenigen Partnern."
+
+#. module: bmd_sync
+#: model:ir.model.fields,help:bmd_sync.field_bmd_partner_export__partner_ids
+msgid "Leave empty to export every customer/supplier of the company."
+msgstr ""
+"Leer lassen, um jeden Kunden und Lieferanten des Unternehmens zu "
+"exportieren."
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export_finding__level
+msgid "Level"
+msgstr "Stufe"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_check__line_count
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export__line_count
+msgid "Line Count"
+msgstr "Anzahl Zeilen"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_check_line__move_line_count
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_mapping_check_journal__line_count
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_mapping_check_tax__line_count
+msgid "Lines"
+msgstr "Zeilen"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_export_finding__message
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export_finding__message
+msgid "Message"
+msgstr "Meldung"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_migrate_line__migrate_id
+msgid "Migrate"
+msgstr "Umstellen"
+
+#. module: bmd_sync
+#: model_terms:ir.ui.view,arch_db:bmd_sync.view_company_form_bmd
+msgid "Migrate old postings..."
+msgstr "Alte Buchungen umstellen ..."
+
+#. module: bmd_sync
+#: model:ir.actions.act_window,name:bmd_sync.bmd_account_migrate_action
+#: model:ir.model,name:bmd_sync.model_bmd_account_migrate
+#: model_terms:ir.ui.view,arch_db:bmd_sync.bmd_account_migrate_view_form
+msgid "Migrate to personal accounts"
+msgstr "Auf Personenkonten umstellen"
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/wizard/bmd_account_migrate.py:0
+msgid "Migrate to personal accounts %s"
+msgstr "Auf Personenkonten umstellen %s"
+
+#. module: bmd_sync
+#: model:ir.model,name:bmd_sync.model_bmd_account_migrate_line
+msgid "Migrate to personal accounts, line"
+msgstr "Auf Personenkonten umstellen, Zeile"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_mapping_check_journal__missing
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_mapping_check_tax__missing
+msgid "Missing"
+msgstr "Fehlt"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export__mode
+msgid "Mode"
+msgstr "Modus"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_export__move_count
+msgid "Move Count"
+msgstr "Anzahl Buchungen"
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_partner_export.py:0
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_export__name
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export__name
+msgid "Name"
+msgstr "Name"
+
+#. module: bmd_sync
+#: model:ir.model.fields.selection,name:bmd_sync.selection__bmd_partner_export__mode__changed
+msgid "New or changed since last export"
+msgstr "Neu oder geändert seit dem letzten Export"
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/wizard/bmd_account_check.py:0
+msgid ""
+"No account is used by %(threshold)s or more partners that is not flagged "
+"already."
+msgstr ""
+"Kein Konto wird von %(threshold)s oder mehr Partnern verwendet, das nicht "
+"schon gekennzeichnet ist."
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/res_partner.py:0
+msgid "No free account number left in the range %(low)s - %(high)s."
+msgstr "Im Bereich %(low)s - %(high)s ist keine Kontonummer mehr frei."
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_partner_export.py:0
+msgid ""
+"No personal account: the partner only has a collective account or none."
+msgstr "Kein Personenkonto: Der Partner hat nur ein Sammelkonto oder keines."
+
+#. module: bmd_sync
+#: model:ir.model.fields.selection,name:bmd_sync.selection__bmd_account_migrate__state__draft
+msgid "Not analysed"
+msgstr "Nicht analysiert"
+
+#. module: bmd_sync
+#: model:ir.model.fields.selection,name:bmd_sync.selection__bmd_export_finding__severity__info
+msgid "Note"
+msgstr "Hinweis"
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/wizard/bmd_account_migrate.py:0
+msgid "Nothing left to do."
+msgstr "Nichts mehr zu tun."
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_partner_export.py:0
+msgid "Nothing to export: no new or changed personal accounts."
+msgstr "Nichts zu exportieren: keine neuen oder geänderten Personenkonten."
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_partner_export.py:0
+msgid ""
+"Nothing to export: no new or changed personal accounts. Choose the mode "
+"'All' to export every account again."
+msgstr ""
+"Nichts zu exportieren: keine neuen oder geänderten Personenkonten. Wählen "
+"Sie den Modus „Alle“, um jedes Konto erneut zu exportieren."
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_export.py:0
+msgid ""
+"Nothing to export: no posted entries in this period and these journals that "
+"are not yet part of another export."
+msgstr ""
+"Nichts zu exportieren: keine gebuchten Buchungen in diesem Zeitraum und "
+"diesen Journalen, die nicht schon Teil eines anderen Exports sind."
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_export__odoo_credit
+msgid "Odoo credit total"
+msgstr "Habensumme in Odoo"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_export__odoo_debit
+msgid "Odoo debit total"
+msgstr "Sollsumme in Odoo"
+
+#. module: bmd_sync
+#: model:ir.model.fields,help:bmd_sync.field_res_company__bmd_auto_accounts
+msgid ""
+"On (default): every customer and supplier gets an own receivable/payable "
+"account when it is created or becomes a customer/supplier, when an entry is "
+"posted, and when the module is installed. Turn it off only if this company "
+"deliberately works with collective accounts."
+msgstr ""
+"Ein (Standard): Jeder Kunde und Lieferant bekommt ein eigenes "
+"Debitoren-/Kreditorenkonto, wenn er angelegt wird oder zum "
+"Kunden/Lieferanten wird, wenn eine Buchung gebucht wird und wenn das Modul "
+"installiert wird. Schalten Sie es nur aus, wenn diese Firma bewusst mit "
+"Sammelkonten arbeitet."
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_export.py:0
+msgid "Only accounting managers can revert a BMD export."
+msgstr "Nur Buchhaltungsleiter können einen BMD-Export zurücknehmen."
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_export.py:0
+msgid "Only an exported booking export can be reverted."
+msgstr "Nur ein exportierter Buchungsexport kann zurückgenommen werden."
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_migrate__partner_ids
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export__partner_ids
+msgid "Only these partners"
+msgstr "Nur diese Partner"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_check_line__residual
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_migrate_line__residual
+msgid "Open amount"
+msgstr "Offener Betrag"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_migrate_line__target_account_id
+msgid "Own account"
+msgstr "Eigenes Konto"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_res_company__bmd_auto_accounts
+msgid "Own account for every customer and supplier"
+msgstr "Eigenes Konto für jeden Kunden und Lieferanten"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_check_line__partner_id
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_migrate_line__partner_id
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export_finding__partner_id
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export_line__partner_id
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export_state__partner_id
+msgid "Partner"
+msgstr "Partner"
+
+#. module: bmd_sync
+#: model:ir.model.fields,help:bmd_sync.field_bmd_account_migrate__batch_size
+msgid "Partner accounts handled by one click on Run next batch."
+msgstr ""
+"Partnerkonten, die ein Klick auf „Nächsten Stapel ausführen“ abarbeitet."
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_migrate__line_ids
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export__partner_scope
+msgid "Partners"
+msgstr "Partner"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_migrate__batch_size
+msgid "Partners per batch"
+msgstr "Partner je Stapel"
+
+#. module: bmd_sync
+#: model:ir.model.fields.selection,name:bmd_sync.selection__bmd_account_check_line__account_type__liability_payable
+#: model:ir.model.fields.selection,name:bmd_sync.selection__bmd_account_migrate_line__account_type__liability_payable
+msgid "Payable"
+msgstr "Verbindlichkeit"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_check_line__personal_account_id
+msgid "Personal account"
+msgstr "Personenkonto"
+
+#. module: bmd_sync
+#: model:ir.actions.act_window,name:bmd_sync.bmd_account_check_action
+#: model_terms:ir.ui.view,arch_db:bmd_sync.bmd_account_check_view_form
+msgid "Personal account check"
+msgstr "Personenkonten-Prüfung"
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/wizard/bmd_account_check.py:0
+msgid "Personal account check %s"
+msgstr "Personenkonten-Prüfung %s"
+
+#. module: bmd_sync
+#: model_terms:ir.ui.view,arch_db:bmd_sync.bmd_partner_export_view_form
+msgid "Personal account export"
+msgstr "Personenkonten-Export"
+
+#. module: bmd_sync
+#: model_terms:ir.ui.view,arch_db:bmd_sync.bmd_partner_export_view_list
+msgid "Personal account exports"
+msgstr "Personenkonten-Exporte"
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/res_company.py:0
+#: model_terms:ir.ui.view,arch_db:bmd_sync.view_company_form_bmd
+msgid "Personal accounts"
+msgstr "Personenkonten"
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_partner_export.py:0
+msgid "Personal accounts %s"
+msgstr "Personenkonten %s"
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_partner_export.py:0
+msgid "Phone"
+msgstr "Telefon"
+
+#. module: bmd_sync
+#: model_terms:ir.actions.act_window,help:bmd_sync.bmd_export_action
+msgid ""
+"Pick a period, check it and export the posted entries as a file for BMD. Every entry can be\n"
+"                exported once; a checked export lists everything that would stop or disturb the import."
+msgstr ""
+"Wählen Sie einen Zeitraum, prüfen Sie ihn und exportieren Sie die gebuchten "
+"Buchungen als Datei für BMD. Jede Buchung kann nur einmal exportiert werden;"
+" ein geprüfter Export listet alles auf, was den Import stoppen oder stören "
+"würde."
+
+#. module: bmd_sync
+#: model:ir.model.fields.selection,name:bmd_sync.selection__res_company__bmd_amount_mode__bc
+msgid "Positive amount, debit/credit code in its own column"
+msgstr "Positiver Betrag, Soll/Haben-Code in eigener Spalte"
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_partner_export.py:0
+msgid "Postal code"
+msgstr "Postleitzahl"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_migrate_line__move_line_count
+msgid "Posted items"
+msgstr "Gebuchte Posten"
+
+#. module: bmd_sync
+#: model:ir.model.fields,help:bmd_sync.field_res_company__bmd_booking_date_format
+msgid "Python strftime pattern, e.g. %d.%m.%Y or %Y%m%d."
+msgstr "Python-strftime-Muster, z. B. %d.%m.%Y oder %Y%m%d."
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_migrate_line__reason
+msgid "Reason"
+msgstr "Grund"
+
+#. module: bmd_sync
+#: model:ir.model.fields.selection,name:bmd_sync.selection__bmd_account_check_line__account_type__asset_receivable
+#: model:ir.model.fields.selection,name:bmd_sync.selection__bmd_account_migrate_line__account_type__asset_receivable
+msgid "Receivable"
+msgstr "Forderung"
+
+#. module: bmd_sync
+#: model:ir.model.fields,help:bmd_sync.field_account_account__bmd_collective
+msgid ""
+"Receivable/payable account that holds the balances of many partners. No "
+"amounts should be booked here for partners that have their own account."
+msgstr ""
+"Forderungs-/Verbindlichkeitenkonto, auf dem die Salden vieler Partner "
+"liegen. Für Partner mit eigenem Konto sollten hier keine Beträge gebucht "
+"werden."
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_migrate_line__reconciled_count
+msgid "Reconciled items"
+msgstr "Abgestimmte Posten"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_check__result_note
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_migrate__result_note
+#: model_terms:ir.ui.view,arch_db:bmd_sync.bmd_export_view_form
+#: model_terms:ir.ui.view,arch_db:bmd_sync.bmd_partner_export_view_form
+msgid "Result"
+msgstr "Ergebnis"
+
+#. module: bmd_sync
+#: model_terms:ir.ui.view,arch_db:bmd_sync.bmd_export_view_form
+msgid "Revert"
+msgstr "Zurücknehmen"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_export__revert_log
+msgid "Revert Log"
+msgstr "Protokoll der Rücknahme"
+
+#. module: bmd_sync
+#: model_terms:ir.ui.view,arch_db:bmd_sync.bmd_export_view_form
+msgid "Revert log"
+msgstr "Protokoll der Rücknahme"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export_line__row_hash
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export_state__row_hash
+msgid "Row Hash"
+msgstr "Zeilen-Hash"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export_line__row_json
+msgid "Row Json"
+msgstr "Zeilen-JSON"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_export__row_count
+msgid "Rows"
+msgstr "Zeilen"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export__line_ids
+#: model_terms:ir.ui.view,arch_db:bmd_sync.bmd_partner_export_view_form
+msgid "Rows to export"
+msgstr "Zu exportierende Zeilen"
+
+#. module: bmd_sync
+#: model_terms:ir.ui.view,arch_db:bmd_sync.bmd_account_migrate_view_form
+msgid "Run next batch"
+msgstr "Nächsten Stapel ausführen"
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_export.py:0
+#: code:addons/bmd_sync/models/bmd_partner_export.py:0
+msgid "Run the check first. Only a checked export can be exported."
+msgstr ""
+"Führen Sie zuerst die Prüfung aus. Nur ein geprüfter Export kann exportiert "
+"werden."
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_export.py:0
+msgid "Run the check first; only a checked export can be exported."
+msgstr ""
+"Führen Sie zuerst die Prüfung aus; nur ein geprüfter Export kann exportiert "
+"werden."
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/wizard/bmd_account_migrate.py:0
+msgid "Run the dry run first."
+msgstr "Führen Sie zuerst den Probelauf aus."
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_partner_export.py:0
+#: code:addons/bmd_sync/wizard/bmd_account_check.py:0
+#: code:addons/bmd_sync/wizard/bmd_account_migrate.py:0
+#: code:addons/bmd_sync/wizard/mapping_check.py:0
+msgid "Select the company in the company switcher first."
+msgstr "Bitte zuerst oben im Unternehmenswähler das Unternehmen auswählen."
+
+#. module: bmd_sync
+#: model_terms:ir.ui.view,arch_db:bmd_sync.bmd_partner_export_view_form
+msgid "Selection"
+msgstr "Auswahl"
+
+#. module: bmd_sync
+#: model:ir.model.fields.selection,name:bmd_sync.selection__bmd_partner_export__delimiter__;
+msgid "Semicolon"
+msgstr "Strichpunkt"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_export_finding__severity
+msgid "Severity"
+msgstr "Schweregrad"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_export_finding__severity_rank
+msgid "Severity Rank"
+msgstr "Rang des Schweregrads"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_migrate__stage
+msgid "Stage"
+msgstr "Stufe"
+
+#. module: bmd_sync
+#: model:ir.model.fields.selection,name:bmd_sync.selection__bmd_account_migrate_line__state__ready_a
+msgid "Stage A: create account"
+msgstr "Stufe A: Konto anlegen"
+
+#. module: bmd_sync
+#: model:ir.model.fields.selection,name:bmd_sync.selection__bmd_account_migrate__stage__a
+msgid ""
+"Stage A: give partners without postings on a collective account their own "
+"account"
+msgstr ""
+"Stufe A: Partner ohne Buchungen auf einem Sammelkonto bekommen ihr eigenes "
+"Konto"
+
+#. module: bmd_sync
+#: model:ir.model.fields,help:bmd_sync.field_bmd_account_migrate__confirm_stage_b
+msgid ""
+"Stage B changes the account of posted journal items. Confirm it only after "
+"your tax advisor agreed and after you have a backup and a trial balance from"
+" before."
+msgstr ""
+"Stufe B ändert das Konto gebuchter Journalposten. Bestätigen Sie sie erst, "
+"wenn Ihr Steuerberater zugestimmt hat und Sie eine Sicherung und eine "
+"Saldenliste von vorher haben."
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/wizard/bmd_account_migrate.py:0
+msgid "Stage B moves posted items. Tick the confirmation first."
+msgstr ""
+"Stufe B verschiebt gebuchte Posten. Setzen Sie zuerst die Bestätigung."
+
+#. module: bmd_sync
+#: model:ir.model.fields.selection,name:bmd_sync.selection__bmd_account_migrate_line__state__ready_b
+msgid "Stage B: move postings"
+msgstr "Stufe B: Buchungen verschieben"
+
+#. module: bmd_sync
+#: model:ir.model.fields.selection,name:bmd_sync.selection__bmd_account_migrate__stage__b
+msgid ""
+"Stage B: stage A, and move the old postings of the other partners to their "
+"own account"
+msgstr ""
+"Stufe B: Stufe A, und die alten Buchungen der übrigen Partner auf ihr "
+"eigenes Konto verschieben"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_migrate__state
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_migrate_line__state
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_export__state
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export__state
+msgid "State"
+msgstr "Status"
+
+#. module: bmd_sync
+#: model:ir.model.fields,help:bmd_sync.field_account_tax__bmd_steuercode
+msgid ""
+"Steuercode of this tax in BMD NTCS. Empty: the export reports the tax as "
+"unmapped."
+msgstr ""
+"Steuercode dieser Steuer in BMD NTCS. Leer: Der Export meldet die Steuer als"
+" nicht zugeordnet."
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_partner_export.py:0
+msgid "Street"
+msgstr "Straße"
+
+#. module: bmd_sync
+#: model:ir.model.fields.selection,name:bmd_sync.selection__bmd_partner_export_finding__kind__supplier
+#: model:ir.model.fields.selection,name:bmd_sync.selection__bmd_partner_export_line__kind__supplier
+#: model:ir.model.fields.selection,name:bmd_sync.selection__bmd_partner_export_state__kind__supplier
+msgid "Supplier"
+msgstr "Lieferant"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_res_company__bmd_kreditor_from
+msgid "Supplier accounts from"
+msgstr "Lieferantenkonten von"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_res_company__bmd_kreditor_to
+msgid "Supplier accounts to"
+msgstr "Lieferantenkonten bis"
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_partner_export.py:0
+msgid "Supplier in another EU country without VAT ID."
+msgstr "Lieferant in einem anderen EU-Land ohne UID-Nummer."
+
+#. module: bmd_sync
+#: model:ir.model.fields.selection,name:bmd_sync.selection__bmd_partner_export__partner_scope__supplier
+msgid "Suppliers"
+msgstr "Lieferanten"
+
+#. module: bmd_sync
+#: model:ir.model.fields.selection,name:bmd_sync.selection__bmd_partner_export__delimiter__
+msgid "Tab"
+msgstr "Tabulator"
+
+#. module: bmd_sync
+#: model:ir.model,name:bmd_sync.model_account_tax
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_mapping_check_tax__tax_id
+msgid "Tax"
+msgstr "Steuer"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_mapping_check_tax__amount_type
+msgid "Tax Computation"
+msgstr "Steuerberechnung"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_mapping_check_tax__type_tax_use
+msgid "Tax Type"
+msgstr "Steuertyp"
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/wizard/mapping_check.py:0
+msgid "Tax code %(code)s is assigned to taxes with %(reason)s: %(taxes)s"
+msgstr ""
+"Der Steuercode %(code)s ist Steuern mit %(reason)s zugeordnet: %(taxes)s"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_res_company__bmd_tax_mode
+msgid "Tax handling"
+msgstr "Steuerbehandlung"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_mapping_check__tax_line_ids
+msgid "Taxes"
+msgstr "Steuern"
+
+#. module: bmd_sync
+#: model_terms:ir.ui.view,arch_db:bmd_sync.bmd_mapping_check_view_form
+msgid "Taxes used in the period"
+msgstr "Im Zeitraum verwendete Steuern"
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/account_move.py:0
+msgid "The BMD export mark is set by the export only."
+msgstr "Die BMD-Exportmarkierung wird nur vom Export gesetzt."
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/res_company.py:0
+msgid "The booking file needs the column(s): %(columns)s."
+msgstr "Die Buchungsdatei braucht die Spalte(n): %(columns)s."
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_partner_export.py:0
+msgid ""
+"The check found %(count)s errors, so nothing can be exported yet. Fix them "
+"(see the findings) and run the check again."
+msgstr ""
+"Die Prüfung hat %(count)s Fehler gefunden, daher kann noch nichts exportiert"
+" werden. Beheben Sie sie (siehe Befunde) und führen Sie die Prüfung erneut "
+"aus."
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_export.py:0
+msgid ""
+"The check found %(count)s errors, so the file cannot be exported yet. Fix "
+"them (see the findings) and run the check again."
+msgstr ""
+"Die Prüfung hat %(count)s Fehler gefunden, daher kann die Datei noch nicht "
+"exportiert werden. Beheben Sie sie (siehe Befunde) und führen Sie die "
+"Prüfung erneut aus."
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_partner_export.py:0
+msgid "The check found errors. Fix them and check again."
+msgstr ""
+"Die Prüfung hat Fehler gefunden. Beheben Sie sie und prüfen Sie erneut."
+
+#. module: bmd_sync
+#: model:ir.model.fields,help:bmd_sync.field_bmd_mapping_check_tax__conflict
+msgid "The code is also used by a tax with a different rate or use."
+msgstr ""
+"Der Code wird auch von einer Steuer mit anderem Satz oder anderer Verwendung"
+" genutzt."
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_partner_export.py:0
+msgid "The data cannot be written with the encoding %(encoding)s: %(error)s"
+msgstr ""
+"Die Daten lassen sich mit der Kodierung %(encoding)s nicht schreiben: "
+"%(error)s"
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_export.py:0
+msgid ""
+"The data changed since the check (the file would be different). Run the "
+"check again."
+msgstr ""
+"Die Daten haben sich seit der Prüfung geändert (die Datei wäre eine andere)."
+" Führen Sie die Prüfung erneut aus."
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_export.py:0
+msgid "The data now has errors. Run the check again."
+msgstr "Die Daten enthalten jetzt Fehler. Führen Sie die Prüfung erneut aus."
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/res_company.py:0
+msgid "The decimal separator must be a comma or a dot."
+msgstr "Das Dezimaltrennzeichen muss ein Komma oder ein Punkt sein."
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/res_company.py:0
+msgid "The delimiter must be a single character."
+msgstr "Das Trennzeichen muss ein einzelnes Zeichen sein."
+
+#. module: bmd_sync
+#: model_terms:ir.ui.view,arch_db:bmd_sync.bmd_export_view_form
+msgid "The entries are released and the file is deleted. Continue?"
+msgstr ""
+"Die Buchungen werden freigegeben und die Datei wird gelöscht. Fortfahren?"
+
+#. module: bmd_sync
+#: model_terms:ir.ui.view,arch_db:bmd_sync.bmd_export_view_form
+msgid "The entries will be marked as exported and cannot be exported again."
+msgstr ""
+"Die Buchungen werden als exportiert markiert und können nicht erneut "
+"exportiert werden."
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_partner_export.py:0
+msgid "The partner has no name."
+msgstr "Der Partner hat keinen Namen."
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_partner_export.py:0
+msgid "The partner is archived but has postings in this company."
+msgstr "Der Partner ist archiviert, hat aber Buchungen in diesem Unternehmen."
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_export.py:0
+#: code:addons/bmd_sync/wizard/mapping_check.py:0
+msgid "The start date must not be after the end date."
+msgstr "Das Startdatum darf nicht nach dem Enddatum liegen."
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_partner_export.py:0
+msgid "There is no file for this export."
+msgstr "Für diesen Export gibt es keine Datei."
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_export.py:0
+msgid "There is no file yet."
+msgstr "Es gibt noch keine Datei."
+
+#. module: bmd_sync
+#: model_terms:ir.ui.view,arch_db:bmd_sync.bmd_account_migrate_view_form
+msgid ""
+"This changes accounts in the books. Stage B moves posted items. Continue?"
+msgstr ""
+"Das ändert Konten in der Buchhaltung. Stufe B verschiebt gebuchte Posten. "
+"Fortfahren?"
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/account_move.py:0
+msgid ""
+"This entry belongs to the BMD export %(export)s. If it is changed and posted"
+" again it is not exported again: correct it in BMD as well."
+msgstr ""
+"Diese Buchung gehört zum BMD-Export %(export)s. Wird sie geändert und erneut"
+" gebucht, wird sie nicht noch einmal exportiert: korrigieren Sie sie auch in"
+" BMD."
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_partner_export.py:0
+msgid "This export is already done. Create a new one."
+msgstr "Dieser Export ist bereits erledigt. Legen Sie einen neuen an."
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_export.py:0
+msgid "This export is already exported."
+msgstr "Dieser Export ist bereits exportiert."
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_mapping_check__date_to
+msgid "To"
+msgstr "Bis"
+
+#. module: bmd_sync
+#: model_terms:ir.ui.view,arch_db:bmd_sync.bmd_account_check_view_form
+#: model_terms:ir.ui.view,arch_db:bmd_sync.bmd_account_migrate_view_form
+msgid "Total"
+msgstr "Summe"
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/wizard/bmd_account_migrate.py:0
+msgid ""
+"Totals per account type changed. Nothing was saved; this is a bug, please "
+"report it."
+msgstr ""
+"Die Summen je Kontotyp haben sich geändert. Es wurde nichts gespeichert; das"
+" ist ein Fehler, bitte melden."
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/res_company.py:0
+msgid "Turn on 'Own account for every customer and supplier' first."
+msgstr ""
+"Schalten Sie zuerst „Eigenes Konto für jeden Kunden und Lieferanten“ ein."
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_account_check_line__account_type
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_mapping_check_journal__type
+msgid "Type"
+msgstr "Typ"
+
+#. module: bmd_sync
+#: model:ir.model.fields.selection,name:bmd_sync.selection__bmd_partner_export__encoding__utf-8
+msgid "UTF-8"
+msgstr "UTF-8"
+
+#. module: bmd_sync
+#: model:ir.model.fields.selection,name:bmd_sync.selection__bmd_partner_export__encoding__utf-8-sig
+msgid "UTF-8 with BOM"
+msgstr "UTF-8 mit BOM"
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_partner_export.py:0
+msgid "Unknown additional columns: %(unknown)s. Possible: %(known)s."
+msgstr "Unbekannte zusätzliche Spalten: %(unknown)s. Möglich: %(known)s."
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/res_company.py:0
+msgid "Unknown booking file column(s): %(columns)s."
+msgstr "Unbekannte Spalte(n) der Buchungsdatei: %(columns)s."
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_mapping_check__unmapped_count
+msgid "Unmapped taxes and journals"
+msgstr "Nicht zugeordnete Steuern und Journale"
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_partner_export.py:0
+msgid "VAT ID"
+msgstr "UID-Nummer"
+
+#. module: bmd_sync
+#: model:ir.model.fields.selection,name:bmd_sync.selection__bmd_export_finding__severity__warning
+#: model:ir.model.fields.selection,name:bmd_sync.selection__bmd_partner_export_finding__level__warning
+msgid "Warning"
+msgstr "Warnung"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_export__warning_count
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_partner_export__warning_count
+msgid "Warning Count"
+msgstr "Anzahl Warnungen"
+
+#. module: bmd_sync
+#: model:ir.model.fields,field_description:bmd_sync.field_bmd_mapping_check__warnings
+msgid "Warnings"
+msgstr "Warnungen"
+
+#. module: bmd_sync
+#: model:ir.model.fields.selection,name:bmd_sync.selection__bmd_partner_export__encoding__cp1252
+msgid "Windows-1252"
+msgstr "Windows-1252"
+
+#. module: bmd_sync
+#: model_terms:ir.ui.view,arch_db:bmd_sync.bmd_mapping_check_view_form
+msgid "Write the codes and symbols of the lists to the taxes and journals?"
+msgstr ""
+"Die Codes und Symbole der Listen in die Steuern und Journale schreiben?"
+
+#. module: bmd_sync
+#: model_terms:ir.ui.view,arch_db:bmd_sync.bmd_partner_export_view_form
+msgid "Write the file and remember the exported values?"
+msgstr "Die Datei schreiben und die exportierten Werte merken?"
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_export.py:0
+msgid "bmd_export_id"
+msgstr "bmd_export_id"
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_partner_export.py:0
+msgid "city"
+msgstr "Ort"
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_partner_export.py:0
+msgid "country"
+msgstr "Land"
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/account_tax.py:0
+msgid "different rates"
+msgstr "unterschiedlichen Sätzen"
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/wizard/bmd_account_migrate.py:0
+msgid "entries in a locked period: %s"
+msgstr "Buchungen in einer gesperrten Periode: %s"
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/wizard/bmd_account_migrate.py:0
+msgid ""
+"entries that already violate the receivable/payable rule of Odoo (no due "
+"date): %s"
+msgstr ""
+"Buchungen, die die Debitoren-/Kreditoren-Regel von Odoo schon verletzen "
+"(ohne Fälligkeitsdatum): %s"
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/wizard/bmd_account_migrate.py:0
+msgid "hashed (unalterable) entries: %s"
+msgstr "gehashte (unveränderbare) Buchungen: %s"
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_partner_export.py:0
+msgid "postal code"
+msgstr "Postleitzahl"
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/wizard/bmd_account_migrate.py:0
+msgid ""
+"reconciled with %(count)s item(s) of other partners or accounts, e.g. "
+"%(example)s"
+msgstr ""
+"abgestimmt mit %(count)s Posten anderer Partner oder Konten, z. B. "
+"%(example)s"
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/account_tax.py:0
+msgid "sales and purchase taxes"
+msgstr "Verkaufs- und Einkaufssteuern"
+
+#. module: bmd_sync
+#. odoo-python
+#: code:addons/bmd_sync/models/bmd_partner_export.py:0
+msgid "street"
+msgstr "Straße"
